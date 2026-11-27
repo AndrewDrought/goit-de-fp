@@ -1,0 +1,141 @@
+name: goit-de-fp
+
+x-project: &project
+  build: .
+  image: goit-de-fp:local
+  platform: linux/amd64
+  working_dir: /opt/project
+  environment: &environment
+    TZ: UTC
+    MYSQL_JDBC_URL: jdbc:mysql://mysql:3306/olympic_dataset?allowPublicKeyRetrieval=true&useSSL=false
+    MYSQL_USER: ${MYSQL_USER:-student}
+    MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Run python setup_env.py first}
+    MYSQL_OUTPUT_TABLE: athlete_avg_stats
+    LOCAL_MYSQL_HOST: mysql
+    LOCAL_MYSQL_PORT: "3306"
+    KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    KAFKA_INPUT_TOPIC: athlete_event_results
+    KAFKA_OUTPUT_TOPIC: athlete_avg_stats
+    FP_PROJECT_DIR: /opt/project
+    FP_DATA_ROOT: /opt/project-data
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${POSTGRES_PASSWORD}@postgres/airflow
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_SECRET_KEY:?Run python setup_env.py first}
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:?Run python setup_env.py first}
+    AIRFLOW_CONN_SPARK_DEFAULT: '{"conn_type":"spark","host":"local[2]"}'
+    AIRFLOW_ADMIN_USER: ${AIRFLOW_ADMIN_USER:-admin}
+    AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:?Run python setup_env.py first}
+  volumes:
+    - project-data:/opt/project-data
+    - checkpoints:/opt/checkpoints
+    - airflow-logs:/opt/airflow/logs
+    - ./project_solution.py:/opt/airflow/dags/project_solution.py:ro
+  depends_on:
+    mysql: {condition: service_healthy}
+    kafka: {condition: service_healthy}
+
+services:
+  mysql:
+    image: mysql:8.4.7
+    environment:
+      MYSQL_DATABASE: olympic_dataset
+      MYSQL_USER: ${MYSQL_USER:-student}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Run python setup_env.py first}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Run python setup_env.py first}
+      TZ: UTC
+    command: ["--default-time-zone=+00:00"]
+    volumes: ["mysql-data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h 127.0.0.1 -u\"$$MYSQL_USER\" olympic_dataset -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xmx512m -Xms256m
+    volumes: ["kafka-data:/var/lib/kafka/data"]
+    healthcheck:
+      test: ["CMD", "/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "kafka:9092", "--list"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+
+  postgres:
+    image: postgres:16.6
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python setup_env.py first}
+      POSTGRES_DB: airflow
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  airflow-init:
+    <<: *project
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        airflow db migrate
+        python /opt/project/create_airflow_user.py
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  airflow-webserver:
+    <<: *project
+    command: webserver
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      airflow-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+
+  airflow-scheduler:
+    <<: *project
+    command: scheduler
+    depends_on:
+      airflow-init: {condition: service_completed_successfully}
+
+  spark:
+    <<: *project
+    profiles: ["tools"]
+    entrypoint: ["/bin/bash", "/opt/project/run_spark.sh"]
+    command: ["test_transformations.py"]
+
+  tools:
+    <<: *project
+    profiles: ["tools"]
+    entrypoint: ["python"]
+    command: ["consume_stats.py"]
+
+volumes:
+  mysql-data:
+  kafka-data:
+  postgres-data:
+  project-data:
+  checkpoints:
+  airflow-logs:

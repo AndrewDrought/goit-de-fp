@@ -1,0 +1,3 @@
+PASS: 11014 identical updates in Kafka and MySQL
+Batches: [0, 1, 2, 3]
+Latest keys: 10879

@@ -1,0 +1,13 @@
+landing_to_bronze
+manual__2026-11-27T07:24:54.774077+00:00
+[2026-11-27 09:25:19,795] {spark_submit.py:634} INFO - BRONZE athlete_event_results rows=316834
+[2026-11-27 09:25:19,909] {spark_submit.py:634} INFO - +------------------+----------+-----------+---------+---------------+---------+---------------+----------+---------+-----+-----------+
+[2026-11-27 09:25:19,909] {spark_submit.py:634} INFO - |           edition|edition_id|country_noc|    sport|          event|result_id|        athlete|athlete_id|      pos|medal|isTeamSport|
+[2026-11-27 09:25:19,909] {spark_submit.py:634} INFO - +------------------+----------+-----------+---------+---------------+---------+---------------+----------+---------+-----+-----------+
+[2026-11-27 09:25:19,909] {spark_submit.py:634} INFO - |1908 Summer Oly...|         5|        ANZ|Athletics|100 metres, Men|    56265|Ernest Hutcheon|     64710|      DNS| NULL|      False|
+[2026-11-27 09:25:19,910] {spark_submit.py:634} INFO - |1908 Summer Oly...|         5|        ANZ|Athletics|400 metres, Men|    56313|   Henry Murray|     64756|      DNS| NULL|      False|
+[2026-11-27 09:25:19,910] {spark_submit.py:634} INFO - |1908 Summer Oly...|         5|        ANZ|Athletics|800 metres, Men|    56338|  Harvey Sutton|     64808|3 h8 r1/2| NULL|      False|
+[2026-11-27 09:25:19,910] {spark_submit.py:634} INFO - |1908 Summer Oly...|         5|        ANZ|Athletics|800 metres, Men|    56338|    Guy Haskins|    922519|      DNS| NULL|      False|
+[2026-11-27 09:25:19,910] {spark_submit.py:634} INFO - |1908 Summer Oly...|         5|        ANZ|Athletics|800 metres, Men|    56338|   Joseph Lynch|     64735|      DNS| NULL|      False|
+[2026-11-27 09:25:19,910] {spark_submit.py:634} INFO - +------------------+----------+-----------+---------+---------------+---------+---------------+----------+---------+-----+-----------+
+[2026-11-27 09:25:19,910] {spark_submit.py:634} INFO - only showing top 5 rows

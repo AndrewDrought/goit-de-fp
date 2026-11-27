@@ -1,0 +1,4 @@
+[2026-11-27T09:25:20.115+0200] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=zasukha_final_project, task_id=landing_to_bronze, run_id=manual__2026-11-27T07:24:54.774077+00:00, execution_date=20261127T072454, start_date=, end_date=20261127T072520
+[2026-11-27T09:25:39.355+0200] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=zasukha_final_project, task_id=bronze_to_silver, run_id=manual__2026-11-27T07:24:54.774077+00:00, execution_date=20261127T072454, start_date=, end_date=20261127T072539
+[2026-11-27T09:25:48.606+0200] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=zasukha_final_project, task_id=silver_to_gold, run_id=manual__2026-11-27T07:24:54.774077+00:00, execution_date=20261127T072454, start_date=, end_date=20261127T072548
+VERIFIED LOGGED DAG manual__2026-11-27T07:24:54.774077+00:00

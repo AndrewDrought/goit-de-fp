@@ -1,0 +1,24 @@
+[
+  {
+    "sport": "Athletics",
+    "medal": "No medal",
+    "sex": "Male",
+    "country_noc": "ANZ",
+    "avg_height": 170.83333333333334,
+    "avg_weight": 66.0,
+    "event_count": 6,
+    "timestamp": "2026-11-20T16:37:41.793Z",
+    "batch_id": 0
+  },
+  {
+    "sport": "Athletics",
+    "medal": "Bronze",
+    "sex": "Male",
+    "country_noc": "ANZ",
+    "avg_height": 184.0,
+    "avg_weight": 76.0,
+    "event_count": 1,
+    "timestamp": "2026-11-20T16:37:41.793Z",
+    "batch_id": 0
+  }
+]

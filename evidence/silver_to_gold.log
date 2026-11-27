@@ -1,0 +1,18 @@
+silver_to_gold
+manual__2026-11-27T07:24:54.774077+00:00
+[2026-11-27 09:25:47,350] {spark_submit.py:634} INFO - GOLD avg_stats groups=10879
+[2026-11-27 09:25:48,192] {spark_submit.py:634} INFO - +-------------+--------+------+-----------+------------------+------------------+-----------+------------------+
+[2026-11-27 09:25:48,192] {spark_submit.py:634} INFO - |        sport|   medal|   sex|country_noc|        avg_height|        avg_weight|event_count|         timestamp|
+[2026-11-27 09:25:48,193] {spark_submit.py:634} INFO - +-------------+--------+------+-----------+------------------+------------------+-----------+------------------+
+[2026-11-27 09:25:48,193] {spark_submit.py:634} INFO - |3x3Basketball|    Gold|Female|        USA|             189.5|              90.5|          2|2026-11-27 07:2...|
+[2026-11-27 09:25:48,193] {spark_submit.py:634} INFO - |3x3Basketball|No medal|  Male|        BEL|             198.0|              84.0|          1|2026-11-27 07:2...|
+[2026-11-27 09:25:48,193] {spark_submit.py:634} INFO - |3x3Basketball|No medal|  Male|        CHN|             197.0|              97.0|          1|2026-11-27 07:2...|
+[2026-11-27 09:25:48,193] {spark_submit.py:634} INFO - | AlpineSkiing|  Bronze|Female|        AUS|             175.0|              75.0|          1|2026-11-27 07:2...|
+[2026-11-27 09:25:48,193] {spark_submit.py:634} INFO - | AlpineSkiing|  Bronze|Female|        AUT|            168.75|             65.75|         12|2026-11-27 07:2...|
+[2026-11-27 09:25:48,193] {spark_submit.py:634} INFO - | AlpineSkiing|  Bronze|Female|        CAN|             165.0|              61.0|          2|2026-11-27 07:2...|
+[2026-11-27 09:25:48,193] {spark_submit.py:634} INFO - | AlpineSkiing|  Bronze|Female|        CZE|             174.0|              66.0|          1|2026-11-27 07:2...|
+[2026-11-27 09:25:48,193] {spark_submit.py:634} INFO - | AlpineSkiing|  Bronze|Female|        ESP|             168.0|              60.0|          1|2026-11-27 07:2...|
+[2026-11-27 09:25:48,193] {spark_submit.py:634} INFO - | AlpineSkiing|  Bronze|Female|        FRA|167.14285714285714|58.285714285714285|          7|2026-11-27 07:2...|
+[2026-11-27 09:25:48,194] {spark_submit.py:634} INFO - | AlpineSkiing|  Bronze|Female|        FRG|             172.0|              56.0|          1|2026-11-27 07:2...|
+[2026-11-27 09:25:48,194] {spark_submit.py:634} INFO - +-------------+--------+------+-----------+------------------+------------------+-----------+------------------+
+[2026-11-27 09:25:48,194] {spark_submit.py:634} INFO - only showing top 10 rows

@@ -1,0 +1,47 @@
++- *(1) Filter (((((((isnotnull(cast(trim(height#4, None) as double)) AND NOT isnan(cast(trim(height#4, None) as double))) AND (cast(trim(height#4, None) as double) > 0.0)) AND (cast(trim(height#4, None) as double) < Infinity)) AND isnotnull(cast(trim(weight#5, None) as double))) AND NOT isnan(cast(trim(weight#5, None) as double))) AND (cast(trim(weight#5, None) as double) > 0.0)) AND (cast(trim(weight#5, None) as double) < Infinity))
++- *(1) Filter (((((((isnotnull(cast(trim(height#4, None) as double)) AND NOT isnan(cast(trim(height#4, None) as double))) AND (cast(trim(height#4, None) as double) > 0.0)) AND (cast(trim(height#4, None) as double) < Infinity)) AND isnotnull(cast(trim(weight#5, None) as double))) AND NOT isnan(cast(trim(weight#5, None) as double))) AND (cast(trim(weight#5, None) as double) > 0.0)) AND (cast(trim(weight#5, None) as double) < Infinity))
+Valid athletes=104151
+BATCH 0: 4516 aggregate updates written to Kafka and MySQL
++--------------+--------+------+-----------+----------+----------+-----------+------------------+--------+
+|         sport|   medal|   sex|country_noc|avg_height|avg_weight|event_count|         timestamp|batch_id|
++--------------+--------+------+-----------+----------+----------+-----------+------------------+--------+
+|3x3 Basketball|No medal|  Male|        BEL|     198.0|      84.0|          1|2026-11-20 16:3...|       0|
+| Alpine Skiing|  Bronze|Female|        AUS|     175.0|      75.0|          1|2026-11-20 16:3...|       0|
+| Alpine Skiing|  Bronze|Female|        AUT|    168.75|     65.75|         12|2026-11-20 16:3...|       0|
+| Alpine Skiing|  Bronze|Female|        CZE|     174.0|      66.0|          1|2026-11-20 16:3...|       0|
+| Alpine Skiing|  Bronze|Female|        LIE|     163.5|      59.0|          2|2026-11-20 16:3...|       0|
++--------------+--------+------+-----------+----------+----------+-----------+------------------+--------+
+only showing top 5 rows
+BATCH 1: 3614 aggregate updates written to Kafka and MySQL
++--------------+--------+------+-----------+------------------+----------+-----------+------------------+--------+
+|         sport|   medal|   sex|country_noc|        avg_height|avg_weight|event_count|         timestamp|batch_id|
++--------------+--------+------+-----------+------------------+----------+-----------+------------------+--------+
+|3x3 Basketball|No medal|  Male|        CHN|             197.0|      97.0|          1|2026-11-20 16:3...|       1|
+| Alpine Skiing|  Bronze|Female|        CAN|             165.0|      61.0|          2|2026-11-20 16:3...|       1|
+| Alpine Skiing|  Bronze|Female|        GER|             169.0|      62.5|          6|2026-11-20 16:3...|       1|
+| Alpine Skiing|  Bronze|Female|        SLO|             167.0|      62.0|          2|2026-11-20 16:3...|       1|
+| Alpine Skiing|  Bronze|  Male|        CAN|180.66666666666666|      89.0|          3|2026-11-20 16:3...|       1|
++--------------+--------+------+-----------+------------------+----------+-----------+------------------+--------+
+only showing top 5 rows
+BATCH 2: 2534 aggregate updates written to Kafka and MySQL
++-------------+------+------+-----------+------------------+------------------+-----------+------------------+--------+
+|        sport| medal|   sex|country_noc|        avg_height|        avg_weight|event_count|         timestamp|batch_id|
++-------------+------+------+-----------+------------------+------------------+-----------+------------------+--------+
+|Alpine Skiing|Bronze|Female|        ESP|             168.0|              60.0|          1|2026-11-20 16:3...|       2|
+|Alpine Skiing|Bronze|Female|        FRA|167.14285714285714|58.285714285714285|          7|2026-11-20 16:3...|       2|
+|Alpine Skiing|Bronze|Female|        FRG|             172.0|              56.0|          1|2026-11-20 16:3...|       2|
+|Alpine Skiing|Bronze|Female|        ITA|168.33333333333334|63.166666666666664|          6|2026-11-20 16:3...|       2|
+|Alpine Skiing|Bronze|Female|        SUI|165.91666666666666|              62.0|         12|2026-11-20 16:3...|       2|
++-------------+------+------+-----------+------------------+------------------+-----------+------------------+--------+
+only showing top 5 rows
+BATCH 3: 350 aggregate updates written to Kafka and MySQL
++--------------+------+------+-----------+------------------+-----------------+-----------+------------------+--------+
+|         sport| medal|   sex|country_noc|        avg_height|       avg_weight|event_count|         timestamp|batch_id|
++--------------+------+------+-----------+------------------+-----------------+-----------+------------------+--------+
+|3x3 Basketball|  Gold|Female|        USA|             189.5|             90.5|          2|2026-11-20 16:3...|       3|
+| Alpine Skiing|Bronze|Female|        USA|170.33333333333334|66.83333333333333|          6|2026-11-20 16:3...|       3|
+| Alpine Skiing|Bronze|  Male|        USA|             178.5|             85.0|          4|2026-11-20 16:3...|       3|
+| Alpine Skiing|  Gold|Female|        USA| 167.8181818181818|62.18181818181818|         11|2026-11-20 16:3...|       3|
+| Alpine Skiing|  Gold|  Male|        USA|179.33333333333334|84.33333333333333|          6|2026-11-20 16:3...|       3|
++--------------+------+------+-----------+------------------+-----------------+-----------+------------------+--------+
+only showing top 5 rows

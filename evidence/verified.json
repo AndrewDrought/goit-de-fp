@@ -1,0 +1,16 @@
+{
+  "bio_rows": 155861,
+  "valid_bio": 104151,
+  "event_rows": 316834,
+  "groups": 10879,
+  "joined_events": 226884,
+  "sink_updates": 11014,
+  "batches": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "mysql_kafka_equal": true,
+  "all_stream_averages_equal_independent_csv_reference": true
+}
